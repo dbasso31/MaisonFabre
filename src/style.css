@@ -11,7 +11,8 @@ h1 { position: fixed; left: 50%; right: 0; top: 108px; margin: 0; padding: 0 16p
 @media (hover: none) { #hint { display: none; } } /* écran tactile : pas de barre d'espace */
 #cam { position: fixed; left: 75%; bottom: 32px; transform: translateX(-50%); font: inherit; font-size: 12px; letter-spacing: .01em; background: none; border: 0; border-bottom: 1px solid currentColor; padding: 2px 0; cursor: pointer; }
 #status { position: fixed; left: 50%; right: 0; bottom: 10px; margin: 0; font-size: 11px; color: #888; }
-#video { position: fixed; right: 16px; bottom: 16px; width: 160px; transform: scaleX(-1); border-radius: 4px; }
+/* aperçu caméra : coin haut droit, taille fixe (même si la webcam filme en hauteur) */
+#video { position: fixed; top: 16px; right: 16px; width: 120px; height: 84px; object-fit: cover; transform: scaleX(-1); border-radius: 4px; }
 #video[hidden] { display: none; }
 
 /* coloris : bouton à deux positions, centré en hauteur au bord droit */
@@ -27,16 +28,36 @@ h1 { position: fixed; left: 50%; right: 0; top: 108px; margin: 0; padding: 0 16p
   #scene { top: 80px; height: calc(100% - 80px); }
 }
 
-/* écran en hauteur : la photo passe au-dessus du gant */
-@media (max-aspect-ratio: 4/5) {
-  #photo { width: 100%; height: 42%; }
-  #scene { top: calc(42% + 134px); left: 0; width: 100%; height: calc(58% - 194px); }
-  #logo { top: calc(42% + (74px + 6px - 44px) / 2); left: 50%; }
+/* mobile : pas d'écran partagé, le gant prend toute la page */
+@media (max-aspect-ratio: 4/5), (max-width: 700px) {
+  #photo { display: none; }
+  #logo { top: 20px; left: 50%; }
   h1, #hint, #status { left: 0; }
-  h1 { top: calc(42% + 74px); font-size: 20px; }
-  #cam { left: 50%; }
-  #colors { right: 14px; top: calc(71% - 10px); gap: 8px; font-size: 10px; }
+  h1 { top: 88px; font-size: 22px; }
+  #scene { top: 104px; left: 0; width: 100%; height: calc(100% - 186px); }
+  #hint { bottom: 116px; }
+  #colors { top: auto; bottom: 66px; right: auto; left: 50%; transform: translateX(-50%); flex-direction: row; gap: 10px; }
+  #colors .track { width: 72px; height: 40px; border-radius: 20px; }
+  #colors .knob { width: 32px; height: 32px; }
+  #colors[aria-checked="true"] .knob { transform: translateX(32px); }
+  #cam { left: 50%; bottom: 28px; }
+  #status { bottom: 6px; }
+  #video { top: 12px; right: 12px; width: 80px; height: 64px; }
+}
+
+/* téléphone tenu à l'horizontale */
+@media (max-height: 500px) and (pointer: coarse) {
+  #photo { display: none; }
+  #logo { top: 8px; left: 50%; }
+  h1, #status { left: 0; }
+  h1 { top: 58px; font-size: 17px; }
+  h1 br { display: none; }
+  #scene { top: 70px; left: 0; width: 100%; height: calc(100% - 100px); }
+  #colors { right: 16px; top: 60%; }
   #colors .track { width: 40px; height: 72px; border-radius: 20px; }
   #colors .knob { width: 32px; height: 32px; }
   #colors[aria-checked="true"] .knob { transform: translateY(32px); }
+  #cam { left: 50%; bottom: 14px; }
+  #status { bottom: 0; }
+  #video { top: 8px; right: 8px; width: 80px; height: 60px; }
 }
