@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gants STEEVE McQUEEN doublé polaire</title>
+  <link rel="stylesheet" href="/src/style.css">
+</head>
+<body>
+  <div id="photo">
+    <img data-color="vino" src="/img/photo-steeve.webp" alt="Gants STEEVE McQUEEN portés, mains croisées dans le dos" width="1440" height="1310">
+  </div>
+  <img id="logo" src="/img/logo.png" alt="Maison Fabre" width="44" height="44">
+  <canvas id="scene" aria-label="Gant STEEVE McQUEEN en 3D"></canvas>
+  <h1>Gants STEEVE McQUEEN <br>doublé polaire</h1>
+  <p id="hint">Appuyez sur la barre d’ESPACE<br>pour changer la position de la main</p>
+  <button id="cam" type="button">Activer la caméra</button>
+  <button id="colors" type="button" role="switch" aria-checked="false" aria-label="Coloris Black">
+    <span data-color="vino">Vino</span>
+    <span class="track"><span class="knob"></span></span>
+    <span data-color="black">Black</span>
+  </button>
+  <p id="status" role="status"></p>
+  <video id="video" muted playsinline hidden></video>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

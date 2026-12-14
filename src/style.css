@@ -1,0 +1,42 @@
+html, body { margin: 0; height: 100%; background: #fff; overflow: hidden; }
+body { font-family: "Avenir Next", Avenir, "Nunito Sans", system-ui, sans-serif; color: #1c1c1c; text-align: center; }
+/* écran partagé : photo à gauche, gant en 3D à droite */
+#photo { position: fixed; top: 0; left: 0; width: 50%; height: 100%; overflow: hidden; }
+#photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 45% 55%; }
+#photo img[data-color="black"] { object-position: 52% 45%; filter: brightness(.95); } /* voile noir 5 % */
+#scene { position: fixed; top: 44px; left: 50%; width: 50%; height: 100%; display: block; touch-action: none; }
+#logo { position: fixed; top: calc((108px + clamp(20px, 1.65vw, 25px) * .3 - 44px) / 2); left: 75%; transform: translateX(-50%); z-index: 1; pointer-events: none; }
+h1 { position: fixed; left: 50%; right: 0; top: 108px; margin: 0; padding: 0 16px; font-size: clamp(20px, 1.65vw, 25px); line-height: 1.3; font-weight: 400; letter-spacing: 0; pointer-events: none; }
+#hint { position: fixed; left: 50%; right: 0; bottom: 62px; margin: 0; padding: 0 16px; font-size: 12px; line-height: 1.5; color: #888; pointer-events: none; }
+@media (hover: none) { #hint { display: none; } } /* écran tactile : pas de barre d'espace */
+#cam { position: fixed; left: 75%; bottom: 32px; transform: translateX(-50%); font: inherit; font-size: 12px; letter-spacing: .01em; background: none; border: 0; border-bottom: 1px solid currentColor; padding: 2px 0; cursor: pointer; }
+#status { position: fixed; left: 50%; right: 0; bottom: 10px; margin: 0; font-size: 11px; color: #888; }
+#video { position: fixed; right: 16px; bottom: 16px; width: 160px; transform: scaleX(-1); border-radius: 4px; }
+#video[hidden] { display: none; }
+
+/* coloris : bouton à deux positions, centré en hauteur au bord droit */
+#colors { position: fixed; right: 28px; top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; align-items: center; gap: 12px; font: inherit; font-size: 12px; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+#colors [data-color] { opacity: .45; transition: opacity .25s; }
+#colors[aria-checked="false"] [data-color="vino"], #colors[aria-checked="true"] [data-color="black"] { opacity: 1; }
+#colors .track { width: 52px; height: 96px; border-radius: 26px; box-shadow: inset 0 0 0 1px #d8d8d8; position: relative; }
+#colors .knob { position: absolute; top: 4px; left: 4px; width: 44px; height: 44px; border-radius: 50%; background: #4e131a; transition: transform .25s, background-color .25s; }
+#colors[aria-checked="true"] .knob { transform: translateY(44px); background: #16181e; }
+
+/* fenêtre basse : le gant descend pour laisser la place au titre */
+@media (min-aspect-ratio: 4/5) and (max-height: 760px) {
+  #scene { top: 80px; height: calc(100% - 80px); }
+}
+
+/* écran en hauteur : la photo passe au-dessus du gant */
+@media (max-aspect-ratio: 4/5) {
+  #photo { width: 100%; height: 42%; }
+  #scene { top: calc(42% + 134px); left: 0; width: 100%; height: calc(58% - 194px); }
+  #logo { top: calc(42% + (74px + 6px - 44px) / 2); left: 50%; }
+  h1, #hint, #status { left: 0; }
+  h1 { top: calc(42% + 74px); font-size: 20px; }
+  #cam { left: 50%; }
+  #colors { right: 14px; top: calc(71% - 10px); gap: 8px; font-size: 10px; }
+  #colors .track { width: 40px; height: 72px; border-radius: 20px; }
+  #colors .knob { width: 32px; height: 32px; }
+  #colors[aria-checked="true"] .knob { transform: translateY(32px); }
+}
