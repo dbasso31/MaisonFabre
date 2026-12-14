@@ -84,34 +84,32 @@ canvas.addEventListener('pointermove', (e) => {
   last = e;
 });
 
-// Coloris, relevés sur les visuels produit (Vino : teinte d'origine) et photo de gauche associée
-const WORN = { src: `${BASE}img/photo-steeve.webp`, alt: 'Gants STEEVE McQUEEN Vino portés, mains croisées dans le dos' };
+// Coloris, relevés sur les visuels produit (Vino : teinte d'origine)
 const COLORS = {
-  vino: { leather: null, knit: null, photo: WORN },
-  black: { leather: 0x12141a, knit: 0x0d0f13, photo: { src: `${BASE}img/photo-steeve-black.jpg`, alt: 'Gants STEEVE McQUEEN Black portés' } },
+  vino: { leather: null, knit: null },
+  black: { leather: 0x12141a, knit: 0x0d0f13 },
 };
-const photos = document.querySelector('#photo');
-let shown = 'vino';
-// la nouvelle photo se dévoile par un masque en glissant légèrement, dans le sens du bouton
-async function showPhoto(name) {
+const photos = [...document.querySelectorAll('#photo img')];
+let shown = 'vino', depth = 1;
+// la photo du coloris passe devant et se dévoile par un masque, dans le sens du bouton
+function showPhoto(name) {
   if (name === shown) return;
   shown = name;
-  const img = Object.assign(new Image(), COLORS[name].photo);
-  img.dataset.color = name; // recadrage et voile dépendent de la photo
-  await img.decode().catch(() => {});
-  if (name !== shown) return; // un autre clic a eu lieu entre-temps
-  photos.append(img);
+  for (const img of photos) {
+    img.getAnimations().forEach((a) => a.finish()); // second clic rapide : pas de trou sous le masque
+    img.setAttribute('aria-hidden', String(img.dataset.color !== name));
+  }
+  const img = photos.find((i) => i.dataset.color === name);
+  img.style.zIndex = ++depth;
   const down = name === 'black';
-  await img.animate(
+  img.animate(
     [
       { clipPath: down ? 'inset(0 0 100% 0)' : 'inset(100% 0 0 0)', transform: `translateY(${down ? -5 : 5}%)` },
       { clipPath: 'inset(0 0 0 0)', transform: 'translateY(0)' },
     ],
     { duration: matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 500, easing: 'cubic-bezier(.7, 0, .2, 1)' },
-  ).finished;
-  while (img.previousElementSibling) img.previousElementSibling.remove();
+  );
 }
-for (const { photo: { src } } of Object.values(COLORS)) new Image().src = src; // pas d'attente au clic
 
 // bouton à deux positions : un clic bascule, un clic sur un nom choisit ce coloris
 const toggle = document.querySelector('#colors');

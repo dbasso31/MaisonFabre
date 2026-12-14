@@ -2,7 +2,8 @@ html, body { margin: 0; height: 100%; background: #fff; overflow: hidden; }
 body { font-family: "Avenir Next", Avenir, "Nunito Sans", system-ui, sans-serif; color: #1c1c1c; text-align: center; }
 /* écran partagé : photo à gauche, gant en 3D à droite */
 #photo { position: fixed; top: 0; left: 0; width: 50%; height: 100%; overflow: hidden; }
-#photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 45% 55%; }
+#photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 45% 55%; will-change: transform; }
+#photo img[data-color="vino"] { z-index: 1; }
 #photo img[data-color="black"] { object-position: 52% 45%; filter: brightness(.95); } /* voile noir 5 % */
 #scene { position: fixed; top: 44px; left: 50%; width: 50%; height: 100%; display: block; touch-action: none; }
 #logo { position: fixed; top: calc((108px + clamp(20px, 1.65vw, 25px) * .3 - 44px) / 2); left: 75%; transform: translateX(-50%); z-index: 1; pointer-events: none; }
